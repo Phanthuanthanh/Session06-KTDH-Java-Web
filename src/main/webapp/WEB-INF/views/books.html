@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<div th:replace="fragments/header :: header(${title})"></div>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Tên sách</th>
+        <th>Tác giả</th>
+        <th>Giá</th>
+        <th>Chi tiết</th>
+    </tr>
+
+    <tr th:each="b : ${books}"
+        th:classappend="${b.price >= 300000} ? 'highlight'">
+
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.name}"></td>
+        <td th:text="${b.author}"></td>
+        <td th:text="${b.price}"></td>
+
+        <td>
+            <a th:href="@{/books/{id}(id=${b.id})}">Xem</a>
+        </td>
+
+    </tr>
+
+</table>
+
+<style>
+    .highlight{
+        background:#ffdede;
+        font-weight:bold;
+    }
+</style>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

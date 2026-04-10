@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<div th:replace="fragments/header :: header(${title})"></div>
+
+<h3>Thông tin sách</h3>
+
+<p>ID: <span th:text="${book.id}"></span></p>
+<p>Tên: <span th:text="${book.name}"></span></p>
+<p>Tác giả: <span th:text="${book.author}"></span></p>
+<p>Giá: <span th:text="${book.price}"></span></p>
+
+<br>
+
+<a th:href="@{/books}">Quay lại danh sách</a>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>
